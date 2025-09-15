@@ -1,0 +1,22 @@
+<div class="cards-container">
+  @for (child of children; track child) {
+    <div
+      class="card"
+      (click)="navigateTo(child.gameId)">
+
+      <div class="card-status" [ngClass]="{
+        'played': isPlayed,
+        'not-played': !isPlayed
+      }">
+      @if (isPlayed) {
+        <span>100</span>
+      }@else {
+        <span>×</span>}
+      </div>
+      <div class="card-content">
+        <div class="card-title">{{ child.gameName }}</div>
+        <div class="card-instructions">{{ child.instructions }}</div>
+      </div>
+    </div>
+  }
+</div>

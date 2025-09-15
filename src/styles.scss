@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Secular+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alef&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lunasima&display=swap');
+
+.custom-button {
+    font-family: 'Lunasima', sans-serif;
+    // שאר הסגנונות שלך
+}
+
+
+html, body { height: 100%; }
+body { 
+    margin: 0; 
+    background: rgba(18, 142, 194, 0.05); /* גוון מאוד בהיר של #128ec2 */
+    min-height: 100vh;
+}
+app-root {
+    height: 100%;
+    width: 100%;
+}

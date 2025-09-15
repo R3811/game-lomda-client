@@ -1,0 +1,29 @@
+.mailbox-container {
+  position: absolute;
+  width: 17vw;
+  height: auto;
+  bottom: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.mailbox-container:hover {
+  transform: scale(1.05);
+}
+
+.mailbox-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.overlay-text{
+  position: absolute; /* מאפשר למקם את הטקסט על התמונה */
+  top: 51%; /* מיקום אנכי (שנה לפי הצורך) */
+  left: 55%; /* מיקום אופקי (שנה לפי הצורך) */
+  transform: translate(-50%, -50%) rotate(-8deg); /* מרכז את הטקסט ומסובב אותו באלכסון */
+  font-size: 0.75vw;
+  text-align: center;
+  font-weight: bold; 
+}

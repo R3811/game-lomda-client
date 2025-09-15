@@ -1,0 +1,71 @@
+<div [class.blurred]="isGameOver">
+  <div class="background"></div>
+  <div class="instructions" (click)="goOpenInstructions()">
+    <img src="assets/images/postman-game/instructions.png">
+  </div>
+
+  <app-main-mailbox   
+    [currentWord]="currentWord"
+    [currentStage]="currentStage"
+    [wordFromNote]="wordFromNote"
+    (targetLocation)="updateTargetLocation($event)"
+    (openNote)="openNote()"
+    >
+  </app-main-mailbox>
+
+  <div class="postman"
+    [ngStyle]="{'left': postmanTarget}"
+  >
+     <img src="assets/images/postman-game/postman a.png" class="postman-img">
+  </div>
+
+  <div class="envelope"
+     [ngStyle]="envelopeStyle"> 
+      <img src="assets/images/postman-game/envelope.png" class="envelope-img"> 
+      @if(currentWord){
+       <div class="overlay-text">{{currentWord.wordText}}</div>}
+  </div>
+  
+  <div class="note"
+    [ngStyle]="{'width': showNote.width,'opacity':showNote.opacity}"  
+  >
+    <img src="assets/images/postman-game/note.png" class="note-img">
+    <textarea
+    class="note-textarea"
+    [(ngModel)]="noteText"
+    ></textarea>
+    <button class="saveWord" (click)="saveTextWord()">שמור מילה</button>
+  </div>
+
+  <div class="progress my-3" style="height: 25px; border-radius: 1rem; overflow: hidden;">
+   <div
+    class="progress-bar"
+    role="progressbar"
+    [style.width.%]="(countOfSuccess/10)*100"
+    [ngClass]="getColorClass(countOfSuccess)"
+    [attr.aria-valuenow]="countOfSuccess"
+    [attr.aria-valuemin]="0"
+    [attr.aria-valuemax]="10">
+    {{countOfSuccess}} / 10
+   </div>
+  </div>
+
+</div> 
+
+@if(isGameOver) {
+  <div class="overlay">
+    <div class="message-box">
+      <div class="end-title">המשחק נגמר</div>
+      <div class="score-line">הציון שקיבלת: {{score}}</div>
+      <div class="feedback-line">{{feedback}}</div>
+
+      <div class="buttons">
+        @if (currentStage === 1) {
+        <button mat-raised-button (click)="updateStage()">לשלב הבא</button>}
+        <button mat-raised-button (click)="goToPreviousPage()">יציאה לדף הבית</button>
+      </div>
+
+      <label (click)="playAgain()" class="retry-link">למשחק חוזר</label>
+    </div>
+  </div>
+}

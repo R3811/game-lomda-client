@@ -1,0 +1,15 @@
+<h1>בחרו את חבילת המנוי המתאימה לכם</h1>
+<div class="all-packages">
+  <!-- @for (package of packages; track $index) {} -->
+    <div class="card" *ngFor="let package of packages; let i = index"
+     [ngClass]="{
+       'card1': i === 0,
+       'card2': i === 1,
+       'card3': i === 2
+     }">
+    <h5 class="card-title">{{package.name}}</h5>
+    <p class="card-text">{{package.description}}</p>
+    <button type="button" class="btn btn-outline-warning" (click)="continueToTheNextStage(package.monthlyPrice,package.monthlyId)">לרכישת חבילה חודשית {{package.monthlyPrice}}</button>
+    <button type="button" class="btn btn-outline-warning" (click)="continueToTheNextStage(package.yearlyPrice,package.yearlyId)">לרכישת חבילה שנתית {{package.yearlyPrice}}</button>
+    </div>
+</div>

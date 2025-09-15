@@ -1,0 +1,4 @@
+<div class="mailbox-container" [ngStyle]="{ left: mailbox.left}" (click)="handleStateAction($event)"> 
+   <img [src]="currentMailbox" alt="mail-box" class="mailbox-img">
+   <div class="overlay-text">{{wordMixedForThisBox}}</div>
+</div>

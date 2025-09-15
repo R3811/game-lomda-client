@@ -1,0 +1,37 @@
+//לטפל בעיצוב המותנה
+h1{
+    text-align: center;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+}
+.all-packages{
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  justify-content: center;
+  flex-direction: row-reverse;
+}
+.card{
+  text-align: center;
+    border: 3px solid ;
+    border-radius:1rem;
+    display: flex;
+    flex-direction:column;
+    width:27rem;
+}
+.card-title{
+  font-weight: bold;
+  margin-top:1.5rem;
+  margin-bottom:1.5rem;
+}
+.card1{
+    border-color:#febf00;
+}
+
+.card2{
+  border-color:#128ec2;   
+}
+.card3{
+  border-color: #f03b1b;
+   
+}

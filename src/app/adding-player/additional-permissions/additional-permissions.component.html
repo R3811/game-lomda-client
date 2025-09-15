@@ -1,0 +1,61 @@
+<label (click)="toggleTimeLimit()">
+  לחץ להוספת מגבלות זמן
+ <mat-icon>schedule</mat-icon>
+</label>
+<form [formGroup]="additionalPremissions" (ngSubmit)="onSubmit()" dir="rtl">
+@if (isTimeLimit()) {
+<div class="Show-isTimeLimit">
+ 
+  <mat-form-field appearance="outline">
+    <mat-label>משך זמן לחודש(בשעות)</mat-label>
+    <input 
+      matInput 
+      type="number" 
+      formControlName="Duration" 
+      placeholder="שעות" 
+      min="0">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>משעה</mat-label>
+    <button mat-icon-button matSuffix [matMenuTriggerFor]="menuStart">
+      <mat-icon>access_time</mat-icon>
+    </button>
+    <input
+      matInput
+      type="time"
+      formControlName="StartTime"
+      (input)="updateTime($any($event.target).value,'start')">
+  </mat-form-field>
+  <mat-menu #menuStart="matMenu">
+    @for (time of times; track time) {
+      <button mat-menu-item (click)="selectTime(time,'start')">
+        {{ time }}
+      </button>
+    }
+  </mat-menu>
+
+  <mat-form-field appearance="outline">
+    <mat-label>עד שעה</mat-label>
+    <button mat-icon-button matSuffix [matMenuTriggerFor]="menuEnd">
+      <mat-icon>access_time</mat-icon>
+    </button>
+    <input
+      matInput
+      type="time"
+      formControlName="EndTime"
+      (input)="updateTime($any($event.target).value,'end')">
+  </mat-form-field>
+  <mat-menu #menuEnd="matMenu">
+    @for (time of times; track time) {
+      <button mat-menu-item (click)="selectTime(time,'end')">
+        {{ time }}
+      </button>
+    }
+  </mat-menu>
+</div>}
+ <div class="checkboxes">
+   <mat-checkbox formControlName="IsActivePlayer">שחקן פעיל</mat-checkbox>
+   <mat-checkbox formControlName="IsInOrder">שחק לפי סדר</mat-checkbox>
+ </div> 
+</form>

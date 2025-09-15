@@ -1,0 +1,39 @@
+<div class="player-profile-more"
+     (mouseenter)="onMouseEnter()" 
+     (mouseleave)="onMouseLeave()">
+
+  <div class="player-profile-basic" [style.filter]="'blur(' + blurValue + 'px)'">
+    <div class="profile-circle">
+      <img [src]="player.profilePicture || 'assets/images/game-lomda images/player-picature.png'" alt="Profile" />
+    </div>
+  </div>
+
+  @if (showDetails) {
+    <div class="overlay">
+     <div 
+          class="logout-container"
+          (click)="changeLogStatus()"
+          [ngClass]="{'disabled':!isClickable}">
+          <img src="assets/images/game-lomda images/logout.png" alt="Logout Icon" class="logout-icon" />
+          <p class="logout-text">{{statusLog}}</p>
+     </div>
+     <div class="details">
+        <h2 class="player-title">{{player.playerName}}</h2>
+        <p>גיל: {{player.age}}</p>
+        <p class="player-password">
+         סיסמא: 
+        <span class="masked">*****</span>
+        <span class="revealed">{{player.playerPassword}}</span>
+        </p> 
+      <div class="icon-buttons">
+         <button class="icon-button" (click)="editPlayer()">
+           <img src="assets/images/game-lomda images/edit.png" alt="Icon 1" />
+         </button>
+         <button class="icon-button" (click)="deletePlayer(player.playerId)">
+          <img src="assets/images/game-lomda images/delete.png" alt="Icon 2" />
+        </button>
+      </div>
+     </div>
+    </div>
+  }
+</div>

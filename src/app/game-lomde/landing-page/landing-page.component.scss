@@ -1,0 +1,165 @@
+.hero-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem 3rem 1rem;
+  gap: 0.5rem;
+  min-height: 85vh;
+}
+
+.video-box {
+  flex: 1.2;
+  max-width: 50%;
+}
+
+.video-frame {
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.video-frame .video {
+  width: 100%;
+  height: 65vh;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.text-box {
+  flex: 1.5;
+  max-width: 55%;
+  font-family: 'Lunasima', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo-top .logo-big {
+  max-height: 250px;
+  height: auto;
+  width: auto;
+}
+
+.text-content {
+  max-width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.slogan {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+
+.logo-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.logo-line .logo-inline {
+  height: 80px;
+}
+
+
+.Go-to {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: -2.5rem;
+  flex-wrap: wrap;
+}
+
+.custom-button {
+  font-size: 1.4rem;
+  padding: 1.2rem 2.2rem;
+  min-width: 20vw;
+  font-family: 'Lunasima', sans-serif;
+  color: white !important;
+  border-radius: 10px;
+}
+
+.custom-button.red { background-color: #f03b1b; }
+.custom-button.blue { background-color: #128ec2; }
+.custom-button.yellow { background-color: #febf00; color: black !important; }
+
+.content-section {
+  direction: rtl;
+  max-width: 900px;
+  margin: 3rem auto; 
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.beliefs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 4rem auto;
+  max-width: 700px;
+  line-height: 2;
+  font-size: 1.4rem; 
+}
+
+.focus-images {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.focus-images .focus-box {
+  position: relative;
+  flex: 1 1 calc(25% - 0.75rem);
+  min-width: 150px;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.focus-images .focus-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* שכבת הכיסוי */
+.focus-box .overlay {
+  position: absolute;
+  inset: 0; /* מכסה את כל הריבוע */
+  background: rgba(0, 0, 0, 0.6); /* שקיפות כהה מעל התמונה */
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* הופעה בהובר */
+.focus-box:hover .overlay {
+  opacity: 1;
+}

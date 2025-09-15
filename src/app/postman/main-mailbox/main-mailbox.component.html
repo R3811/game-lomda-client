@@ -1,0 +1,13 @@
+<div class="mailboxes-row">
+  @for (mailbox of mailboxes; track mailbox) {
+   <app-mailbox 
+    [mailbox]="mailbox"
+    [currentWord]="currentWord"
+    [currentStage]="currentStage"
+    [wordFromNote]="wordFromNote"
+    (targetLocation)="getTargetLocation($event)"
+    (openNote)="goOpenNote()"
+    >
+   </app-mailbox>
+  }
+</div>

@@ -1,0 +1,12 @@
+<div class="page-content" [class.blurred]="isLocked">
+  <p>דף זה עדיין בפיתוח ✍️</p>
+</div>
+
+@if (isLocked) {
+<div class="overlay">
+ <div class="message-box">
+    ⏳ תם הזמן — המשחק ננעל
+    <br/>
+    <button mat-raised-button (click)="goToSelectPackage()">לרכישת מנוי</button>
+  </div>
+</div>}

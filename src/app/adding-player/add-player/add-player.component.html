@@ -1,0 +1,57 @@
+<mat-tab-group mat-align-tabs="center" dir="rtl">
+  <!-- טאב 1 -->
+  <mat-tab>
+    <ng-template mat-tab-label>
+      <div class="tab-label">
+        <mat-icon>person</mat-icon>
+        <span>פרטי שחקן</span>
+      </div>
+    </ng-template>
+
+    <div class="tab-content">
+      <app-player-details
+        #playerDetails
+        (playerDataEmitter)="onPlayerDetailsDataReceived($event)">
+      </app-player-details>
+    </div>
+  </mat-tab>
+
+  <!-- טאב 2 -->
+  <mat-tab>
+    <ng-template mat-tab-label>
+      <div class="tab-label">
+        <mat-icon>vpn_key</mat-icon>
+        <span>הרשאות גישה</span>
+      </div>
+    </ng-template>
+
+    <div class="tab-content">
+      <app-player-game-access
+        #playerGameAccess
+        (playerGameAccessDataEmitter)="onPlayerGameAccessReceived($event)">
+      </app-player-game-access>
+    </div>
+  </mat-tab>
+
+  <!-- טאב 3 -->
+  <mat-tab>
+    <ng-template mat-tab-label>
+      <div class="tab-label">
+        <mat-icon>lock</mat-icon>
+        <span>הרשאות נוספות</span>
+      </div>
+    </ng-template>
+
+    <div class="tab-content">
+      <app-additional-permissions
+        #additionalPermissions
+        (additionalDataEmitter)="onAdditionalPermissionsDataReceived($event)">
+      </app-additional-permissions>
+    </div>
+  </mat-tab>
+</mat-tab-group>
+
+<!-- כפתור שמירה -->
+<div class="save-button-container">
+  <button mat-raised-button class="save-button" (click)="triggerChildren()">שמירת שחקן</button>
+</div>

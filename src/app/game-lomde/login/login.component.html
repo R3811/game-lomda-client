@@ -1,0 +1,102 @@
+  <mat-dialog-content class="loginForm" dir="rtl" >
+  <h3 mat-dialog-title>🔐 שנייה ואתם בפנים</h3><br>
+  <form [formGroup]="logInForm" (ngSubmit)="onSubmit()">
+  <mat-tab-group (selectedTabChange)="onTabChange($event)">
+  <mat-tab label="Player">
+    <ng-template mat-tab-label>
+        <img src="assets/images/game-lomda images/player.png" alt="שחקן" width="24" height="24" />
+    </ng-template>
+   <mat-form-field appearance="outline" class="input">
+    <mat-label>הכנס שם</mat-label>
+    <input
+     matInput
+     placeholder="הכנס שם"
+     formControlName="fullName"
+     (blur)="updateErrorMessage('fullName')" />
+     @if (this.logInForm.get('fullName')?.invalid) {
+      <mat-error>{{updateErrorMessage('fullName')}}</mat-error>
+    }
+   </mat-form-field> 
+   <mat-form-field appearance="outline" class="input">
+    <mat-label>קידומת מנוי וסיסמה</mat-label>
+    <input
+     matInput
+     [type]="hide() ? 'password' : 'text'" 
+     placeholder="קידומת מנוי וסיסמה"
+     formControlName="password"
+     (blur)="updateErrorMessage('password')" />
+    <button
+      mat-icon-button
+      matSuffix
+      (click)="clickEvent($event)"
+      [attr.aria-label]="'Hide password'"
+      [attr.aria-pressed]="hide()"
+    >
+   <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+    </button>
+    @if (this.logInForm.get('password')?.invalid) {
+      <mat-error>{{updateErrorMessage('password')}}</mat-error>
+    }
+   </mat-form-field>
+  </mat-tab>
+ <mat-tab label="Manager">
+   <ng-template mat-tab-label>
+      <img src="assets/images/game-lomda images/admin.png" alt="מנהל" width="24" height="24"/>
+   </ng-template>
+    <mat-form-field appearance="outline" class="input">
+    <mat-label>הכנס שם</mat-label>
+    <input
+     matInput
+     placeholder="הכנס שם"
+     formControlName="fullName"
+     (blur)="updateErrorMessage('fullName')" />
+     @if (this.logInForm.get('fullName')?.invalid) {
+      <mat-error>{{updateErrorMessage('fullName')}}</mat-error>
+    }
+  </mat-form-field> 
+ <mat-form-field appearance="outline" class="input">
+    <mat-label>סיסמת מנהל</mat-label>
+    <input
+     matInput
+     [type]="hide() ? 'password' : 'text'" 
+     placeholder="סיסמת מנהל"
+     formControlName="password"
+     (blur)="updateErrorMessage('password')" />
+    <button
+      mat-icon-button
+      matSuffix
+      (click)="clickEvent($event)"
+      [attr.aria-label]="'Hide password'"
+      [attr.aria-pressed]="hide()"
+    >
+    <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+    </button>
+    @if (this.logInForm.get('password')?.invalid) {
+      <mat-error>{{updateErrorMessage('password')}}</mat-error>
+    }
+</mat-form-field>
+</mat-tab>
+</mat-tab-group>
+ <mat-checkbox formControlName="rememberMe">זכור אותי</mat-checkbox>
+    @if(notExsitsMessage()){
+    <div class="message"><mat-error>{{notExsitsMessage()}}</mat-error></div>
+    }
+    @if (!fromPlayersBoard) {
+      <mat-dialog-actions>
+        <button type="submit" mat-raised-button>😉 רוצה לשחק כבר</button>
+      </mat-dialog-actions>
+    } @else {
+      <mat-dialog-actions>
+        <button mat-raised-button (click)="close()">ביטול</button>
+      </mat-dialog-actions>
+    }
+  </form>
+
+  @if (!fromPlayersBoard) {
+    <div>
+      <span>עוד לא נרשמתם? </span>
+      <a (click)="OpenRegistrationToPlay()">הרשמו עכשיו </a>
+    </div>
+  }
+</mat-dialog-content>
+  

@@ -1,0 +1,115 @@
+<div class="form-container">
+  <h2 class="form-title">{{detailes.titleText}}</h2>
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-fields" dir="rtl">
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>שם פרטי</mat-label>
+        <input
+          matInput
+          placeholder="שם"
+          formControlName="firstName"
+          (blur)="updateErrorMessage('firstName')"
+        />
+        @if (this.registrationForm.get('firstName')?.invalid) {
+          <mat-error>{{updateErrorMessage('firstName')}}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>שם משפחה</mat-label>
+        <input
+          matInput
+          placeholder="שם משפחה"
+          formControlName="lastName"
+          (blur)="updateErrorMessage('lastName')"
+        />
+        @if (this.registrationForm.get('lastName')?.invalid) {
+          <mat-error>{{updateErrorMessage('lastName')}}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>טלפון</mat-label>
+        <input
+          matInput
+          placeholder="000-0000000"
+          formControlName="phone"
+          (blur)="updateErrorMessage('phone')"
+          maxlength="11"
+        />
+        @if (this.registrationForm.get('phone')?.invalid) {
+          <mat-error>{{updateErrorMessage('phone')}}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>אימייל</mat-label>
+        <input
+          matInput
+          placeholder="pat@example.com"
+          formControlName="email"
+          (blur)="updateErrorMessage('email')"
+        />
+        @if (this.registrationForm.get('email')?.invalid) {
+          <mat-error>{{updateErrorMessage('email')}}</mat-error>
+        }
+      </mat-form-field>
+
+      @if (isRegistration())
+      {
+        <div>
+          <mat-form-field appearance="outline" class="input-field password-field">
+            <mat-label>הזן קידומת מנוי</mat-label>
+            <input
+              matInput
+              [type]="hide() ? 'password' : 'text'"
+              placeholder="הזן קידומת מנוי"
+              formControlName="SubscriptionPrefix"
+              (blur)="updateErrorMessage('SubscriptionPrefix')"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              (click)="clickEvent($event)"
+              [attr.aria-label]="'Hide password'"
+              [attr.aria-pressed]="hide()"
+              type="button"
+            >
+              <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            @if (this.registrationForm.get('SubscriptionPrefix')?.invalid) {
+              <mat-error>{{updateErrorMessage('SubscriptionPrefix')}}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="input-field">
+            <mat-label>אימות קידומת מנוי</mat-label>
+            <input
+              matInput
+              placeholder="אימות קידומת מנוי"
+              formControlName="SubscriptionPrefixAgain"
+              (blur)="updateErrorMessage('SubscriptionPrefixAgain')"
+            />
+            @if (this.registrationForm.get('SubscriptionPrefixAgain')?.invalid) {
+              <mat-error>{{updateErrorMessage('SubscriptionPrefixAgain')}}</mat-error>
+            }
+            @if (Ierrors()) {
+              <div class="message"><mat-error>{{Ierrors()}}</mat-error></div>
+            }
+          </mat-form-field>
+        </div>
+      }
+
+      <div class="checkboxes">
+        <mat-checkbox formControlName="rememberMe">זכור אותי</mat-checkbox>
+        <mat-checkbox formControlName="agreeTermsUse">אני מסכים לתנאי השימוש</mat-checkbox>
+        <mat-checkbox formControlName="receiveEmails">אני מאשר לקבל מיילים לכתובת זו</mat-checkbox>
+        @if (this.registrationForm.get('agreeTermsUse')?.invalid && submitted) {
+          <mat-error>{{updateErrorMessage('agreeTermsUse')}}</mat-error>
+        }
+      </div>
+
+      <button type="submit" class="btn-submit">{{detailes.buttonText}}</button>
+    </div>
+  </form>
+</div>

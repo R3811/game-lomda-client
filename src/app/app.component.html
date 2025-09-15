@@ -1,0 +1,33 @@
+@if (!showToolBar()) {
+<mat-toolbar>
+ <button class="start-play" (click)="navigate('free-game')">התחילו לשחק</button>
+ <div class="button-container">
+  @if(!checkLoginStatus()) {
+  <div>
+    <button class="toolbar-button" (click)="navigate('packages')">חבילות</button>
+    <button class="toolbar-button" (click)="navigate('about')">אודותינו</button>
+    <button class="toolbar-button" (click)="navigate('recommendations')">המלצות</button>
+  </div>}
+  @if (checkLoginStatus()) {
+  <div>
+    <button class="toolbar-button" (click)="navigate('PurchaseSubscription')">רכישת מנוי</button>
+    <button class="toolbar-button" (click)="navigate('add-player')">הוספת שחקן</button>
+    <button class="toolbar-button" (click)="navigate('players-board')">לוח שחקנים</button>
+    <button class="toolbar-button" (click)="navigate('InformationForParents')">מידע להורים</button>
+  </div> }
+ </div>
+  <div class="right-group">
+  @if (checkLoginStatus()) {
+    <label> {{currentPlayer}} שלום ל</label>
+  }
+    <button (click)="logoNavigateHome()" class="logo-button">
+      <img src="assets/images/game-lomda images/logo.png" alt="Logo" class="logo">
+    </button>
+  </div>
+</mat-toolbar>}
+@if(showContactRequest()){
+<app-contact-request></app-contact-request>
+}
+<router-outlet></router-outlet> 
+
+

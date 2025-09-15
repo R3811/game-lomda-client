@@ -1,0 +1,70 @@
+<div class="all-form">
+<div class="profile-wrapper">
+  <div class="profile-circle">
+    <img [src]="imageUrl || 'assets/images/game-lomda images/player-picature.png'" alt="Profile" />
+  </div>
+
+  <label for="fileInput" class="camera-circle">
+    <img src="assets/images/game-lomda images/photo-camera.png" alt="Upload" />
+  </label>
+  <input
+    type="file"
+    id="fileInput"
+    accept="image/*"
+    (change)="onFileSelected($event)"
+    hidden
+  />
+</div>
+
+<form [formGroup]="addPlayerDetails" (ngSubmit)="onSubmit()" dir="rtl">
+ <div class="form-fields">
+
+   <mat-form-field appearance="outline" class="input-field">
+   <mat-label>הכנס שם</mat-label>
+   <input
+    matInput
+    placeholder="הכנס שם"
+    formControlName="PlayerName"
+    (blur)="updateErrorMessage('PlayerName')" />
+    @if (this.addPlayerDetails.get('PlayerName')?.invalid) {
+    <mat-error>{{updateErrorMessage('PlayerName')}}</mat-error>
+    }
+  </mat-form-field>
+  
+  <mat-form-field appearance="outline" class="input-field">
+   <mat-label>בחר תאריך</mat-label>
+   <input matInput [matDatepicker]="picker"
+   formControlName="DateOfBirth"
+   placeholder="תאריך לידה"
+   (blur)="updateErrorMessage('DateOfBirth')" />
+   <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+   <mat-datepicker #picker></mat-datepicker>
+    @if (this.addPlayerDetails.get('DateOfBirth')?.invalid) {
+    <mat-error>{{updateErrorMessage('DateOfBirth')}}</mat-error>
+    }
+  </mat-form-field>
+ 
+  <mat-form-field appearance="outline" class="input-field password-field">
+    <mat-label>הכנס סיסמה</mat-label>
+    <input
+     matInput
+     [type]="hide() ? 'password' : 'text'" 
+     placeholder="הכנס סיסמת שחקן"
+     formControlName="PlayerPassword"
+     (blur)="updateErrorMessage('PlayerPassword')" />
+    <button
+      mat-icon-button
+      matSuffix
+      (click)="clickEvent($event)"
+      [attr.aria-label]="'Hide password'"
+      [attr.aria-pressed]="hide()"
+    >
+    <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+    </button>
+    @if (this.addPlayerDetails.get('PlayerPassword')?.invalid) {
+      <mat-error>{{updateErrorMessage('PlayerPassword')}}</mat-error>
+    }
+  </mat-form-field>
+ </div>
+</form>
+</div>

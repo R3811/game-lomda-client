@@ -1,0 +1,15 @@
+.cancel-btn {
+  background-color: #f03b1b;
+  color: #fff; 
+  &:hover {
+    background-color: #c53016; 
+  }
+}
+
+.confirm-btn {
+  background-color: #128ec2;
+  color: #fff;
+  &:hover {
+    background-color: #0f729c; 
+  }
+}

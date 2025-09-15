@@ -1,0 +1,37 @@
+.text-style {
+    font-size: 16px; /* גודל כתב */
+    color: #333; /* צבע כתב */
+    line-height: 1.5; /* גובה שורה */
+    white-space: pre-wrap; /* שומר על המעברים שורות */
+    font-weight: bold; /* כתב מודגש */
+    text-align: center; /* ממורכז */
+    direction: rtl; /* כתב מימין לשמאל */
+    margin: 20px 0; /* רווח מעל ומתחת לטקסט */
+}
+
+button {
+    display: inline-block; /* מאפשר עיצוב ממורכז */
+    padding: 10px 20px; /* רווח פנימי לכפתור */
+    font-size: 16px; /* גודל כתב */
+    font-weight: bold; /* כתב מודגש */
+    background-color: rgba(0, 0, 0, 0.1); /* צבע רקע עם שקיפות */
+    border: none; /* ללא מסגרת */
+    border-radius:1rem; /* פינות מעוגלות */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* צל */
+    transition: transform 0.3s; /* אפקט מעבר */
+    cursor: pointer; /* מצביע כשעומדים על הכפתור */
+}
+
+button:hover {
+    transform: scale(1.05); /* גדל מעט כשעומדים עליו */
+}
+
+.start-button {
+    font-size: 18px; /* גודל כתב כפתור התחלה */
+    margin: 0 auto; /* ממורכז */
+}
+
+.skip-button {
+    font-size: 9px; /* גודל כתב כפתור דלג - חצי מהכפתור התחלה */
+    margin: 10px auto; /* ממורכז עם רווח מעל */
+}

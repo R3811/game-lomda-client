@@ -1,0 +1,13 @@
+<div dir="rtl">
+  <h2 mat-dialog-title>{{warningMassage.title}}</h2>
+  <mat-dialog-content>
+   <div>{{warningMassage.massage1}}</div>
+   <div>{{warningMassage.massage2}}</div>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+   @if(warningMassage.showTwoButton) {
+    <button mat-raised-button (click)="button1()">{{warningMassage.button1}}</button>
+   }
+    <button mat-raised-button (click)="button2()">{{warningMassage.button2}}</button>
+  </mat-dialog-actions>
+</div>

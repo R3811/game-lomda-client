@@ -1,0 +1,77 @@
+mat-toolbar {
+    font-family: 'Lunasima', sans-serif;
+    font-size: 1.2vw;
+    color: #128ec2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 1.2vh 2vw; /* padding מותאם לחלון */
+    box-shadow: 0 0.2vh 0.5vh rgba(0, 0, 0, 0.1);
+    height: 10vh;  /* יחסית לגובה חלון */
+}
+
+/* לוגו */
+.logo {
+    margin-top: 2.5vh;
+    width: 15vw; /* יחס לרוחב חלון */
+    height: auto;
+    margin-bottom: -1.3vh;
+    margin-right: 0.1vw;
+}
+
+.button-container{
+    display: flex;
+    gap: 1vw;
+    margin-left: 0.5vw;
+}
+
+/* כפתורי Toolbar */
+.toolbar-button {
+    background: none;
+    border: none;
+    padding: 0.5vh 1.5vw; 
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+    color: #128ec2;
+    font-family: 'Lunasima', sans-serif;
+}
+
+.toolbar-button:hover {
+    transform: scale(1.1);
+    transform-origin: center;
+    color: #0a6d89;
+    padding: 0.5vh 1.5vw;
+    font-size: 1.2vw; 
+}
+
+.start-play {
+  background-color: #128ec2; 
+  color: #ffffff; 
+  border: none;
+  border-radius:1rem; 
+  padding: 1vh 2vw; 
+  font-size: 1vw; 
+  font-family: 'Lunasima', sans-serif; 
+  cursor: pointer;
+  transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out; 
+}
+
+.start-play:hover {
+  transform: scale(1.03);
+  background-color: #0a6d89;
+}
+
+.logo-button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+
+
+
+
+
+ 

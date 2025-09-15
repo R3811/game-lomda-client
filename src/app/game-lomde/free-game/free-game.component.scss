@@ -1,0 +1,43 @@
+p {
+  text-align: center;
+}
+
+.blurred {
+  filter: blur(4px);
+  pointer-events: none; 
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.message-box {
+  background: white;
+  padding: 2rem 3rem;
+  border-radius:1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

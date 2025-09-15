@@ -1,0 +1,47 @@
+<div class="all-page">
+  <div class="players-container">
+    <h3>שחקנים</h3>
+    @for (player of playersByUserId; track player) {
+      <button class="player-button" (click)="onPlayerClick(player.playerId)">
+        {{ player.playerName }}
+      </button>
+    }
+     <button class="exporter" (click)="exportExcle()">
+      ייצא לאקסל
+    </button>
+  </div>
+  <div class="main-card">
+    <div class="charts-wrapper">
+     <div class="chart chart1">
+      <canvas baseChart
+       [data]="playerSessionsChartData"
+       [options]="{ responsive: true , plugins: { legend: { display: false } }}"
+       [type]="'bar'">
+      </canvas>
+  </div>
+
+  <div class="chart chart2">
+      <canvas baseChart
+       [data]="avgDurationChartData"
+       [options]="{ responsive: true, indexAxis: 'y', plugins: { legend: { display: false } } }"
+       [type]="'bar'">
+      </canvas>
+  </div>
+  <div class="chart chart3">
+     <canvas baseChart
+       [data]="dailyActivityChartData"
+       [options]="{ responsive: true , plugins: { legend: { display: false } }}"
+       [type]="'line'">
+     </canvas>
+  </div>
+  <div class="chart chart4">
+     <canvas baseChart
+       [data]="speedVsScoreChartData"
+       [options]="{ responsive: true , plugins: { legend: { display: false } }}"
+       [type]="'line'">
+     </canvas>
+  </div>
+    </div>
+  </div>
+</div>
+

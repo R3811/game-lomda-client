@@ -1,0 +1,9 @@
+<div class="text-style">{{ displayedText }}</div>
+<mat-dialog-actions>
+ @if(startToPlay){
+    <button class="start-button" (click)="closeInstructions()">התחל משחק</button>
+ }
+ @if(!startToPlay){
+   <button class="skip-button" (click)="closeInstructions()">דלג</button>
+ }
+</mat-dialog-actions>

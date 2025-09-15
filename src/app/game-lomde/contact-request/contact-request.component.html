@@ -1,0 +1,27 @@
+<div class="contact-container">
+  <div class="contact-button" (click)="toggleContactBox()">
+    <img src="assets/images/game-lomda images/contact.png" class="icon-image" />
+  </div>
+
+  @if (showBox) {
+    <div class="contact-box">
+      <button class="option-btn" (click)="sendMail()">
+        <img src="assets/images/game-lomda images/send-mail.png" alt="שלח מייל" />
+        שלח מייל
+      </button>
+      <button class="option-btn" (click)="showForm = !showForm">
+        <img src="assets/images/game-lomda images/left-details.png" alt="מלא טופס" />
+        חזרו אלי 
+      </button>
+
+      @if (showForm) {
+        <div class="form-fields">
+          <input type="text" placeholder="שם" />
+          <input type="email" [(ngModel)]="email" placeholder="אימייל" />
+          <textarea placeholder="הודעה"></textarea>
+          <button>שלח</button>
+        </div>
+      }
+    </div>
+  }
+</div>

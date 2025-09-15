@@ -1,0 +1,9 @@
+<div class="player-container">
+    @for (player of playersByUserId; track player) {
+      <app-one-player 
+        [player]="player"
+        (playerId)="getPlayerIdToDelete($event)"
+        >
+      </app-one-player>
+    }
+</div>

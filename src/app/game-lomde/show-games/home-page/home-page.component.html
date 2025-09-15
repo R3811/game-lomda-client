@@ -1,0 +1,26 @@
+<div class="cards-container" [class.blurred]="showOverlay">
+  @for (game of allRoots; track game) {
+    <div class="card"
+      (click)="goNavigate(game.gameId)"
+      [class.disabled]="!isGameAccessible(game.gameId)" 
+      [style.cursor]="isGameAccessible(game.gameId) ? 'pointer' : 'not-allowed'"
+    >
+      <div class="card-title">{{ game.gameName }}</div>
+      <div class="card-content">
+        <div class="card-image">
+          <img [src]="game.iconUrl" alt="iconUrl">
+        </div>
+        <div class="card-instructions">{{ game.instructions }}</div>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- @if (showOverlay) {
+<div class="overlay">
+  <div class="message-box">
+    ⚠️ {{ alertMessage }}
+    <br/>
+    <button mat-raised-button (click)="goToSelectPackage()">לרכישת מנוי</button>
+  </div>
+</div>} -->

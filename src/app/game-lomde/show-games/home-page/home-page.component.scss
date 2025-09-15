@@ -1,0 +1,64 @@
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;          /* גלישה לשורות חדשות */
+  justify-content: center;  /* מיקום באמצע */
+  gap: 4rem;                /* רווחים בין הכרטיסים */
+  padding: 2rem;
+}
+
+.card {
+  flex: 0 0 300px;          /* כרטיס מעט קטן יותר */
+  max-width: 320px;
+  height: 300px;            /* שווה לרוחב ליצירת עיגול */
+  border-radius: 50%;       /* עיגול */
+  background: #fff;
+  padding: 1.2rem;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); /* רק צל */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);   /* הגדלה בריחוף */
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0.8rem;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;   /* בתוך עיגול עדיף בערימה אנכית */
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.card-image {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.card-instructions {
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
